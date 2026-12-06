@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#030508">
+<title>GO2GAME · VALORANT · 84 Skins</title>
+<link rel="preconnect" href="https://media.valorant-api.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  color-scheme: dark;
+  --bg: #030508;
+  --surface-1: #070b14;
+  --surface-2: #0c1220;
+  --surface-3: #121a2e;
+  --border: rgba(200, 155, 60, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-hi: rgba(200, 155, 60, 0.48);
+  --text: #f3ead8;
+  --muted: #96948e;
+  --faint: #4b4943;
+
+  --gold: #c89b3c;
+  --gold-bright: #f5c451;
+  --gold-dim: #785a28;
+  --emerald: #10b981;
+
+  /* Rarities */
+  --exclusive: #f5c451;   --exclusive-glow: rgba(245, 196, 81, 0.42);
+  --mythic: #b34dff;      --mythic-glow: rgba(179, 77, 255, 0.36);
+  --legendary: #ff5733;   --legendary-glow: rgba(255, 87, 51, 0.34);
+  --epic: #4d8bff;        --epic-glow: rgba(77, 139, 255, 0.32);
+  --rare: #38bdf8;        --rare-glow: rgba(56, 189, 248, 0.28);
+  --uncommon: #4ade80;    --uncommon-glow: rgba(74, 222, 128, 0.24);
+  --common: #94a3b8;      --common-glow: rgba(148, 163, 184, 0.18);
+  --other: #64748b;       --other-glow: rgba(100, 116, 139, 0.16);
+
+  /* Series */
+  --marvel: #ef4444;
+  --dc: #3b82f6;
+  --star-wars: #eab308;
+  --gaming-legends: #a855f7;
+  --icon: #22d3ee;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cinzel', Georgia, serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #030508; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #c89b3c, #785a28); border-radius: 99px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px/1.55 var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] { display: none !important; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+
+/* ═══ AMBIENT BACKGROUND & GOLD PARTICLES ═══ */
+.bg-anim { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.bg-anim::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 18% 35%, rgba(16, 30, 74, 0.72) 0%, transparent 55%),
+    radial-gradient(ellipse at 84% 18%, rgba(48, 17, 78, 0.42) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 92%, rgba(200, 155, 60, 0.07) 0%, transparent 55%);
+  animation: bgShift 18s ease-in-out infinite alternate;
+}
+.bg-anim::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(200, 155, 60, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 155, 60, 0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 25%, transparent 80%);
+}
+@keyframes bgShift { 0% { opacity: 0.78; } 100% { opacity: 1; } }
+
+.particles { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.particle {
+  position: absolute;
+  background: radial-gradient(circle, rgba(200, 155, 60, 0.95), rgba(200, 155, 60, 0.16), transparent);
+  border-radius: 50%;
+  animation: float linear infinite;
+}
+.particle.orb {
+  background: radial-gradient(circle, rgba(200, 155, 60, 0.14), rgba(120, 90, 40, 0.04), transparent);
+  filter: blur(6px);
+}
+@keyframes float {
+  0% { transform: translateY(105vh) scale(0); opacity: 0; }
+  12% { opacity: 0.85; }
+  85% { opacity: 0.55; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* ═══ 2. FIXED GLASS NAVBAR ═══ */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 13px clamp(16px, 3.5vw, 38px);
+  background: rgba(3, 5, 8, 0.84);
+  border-bottom: 1px solid rgba(200, 155, 60, 0.12);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+.brand-crest {
+  width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; position: relative;
+  background: linear-gradient(145deg, rgba(200, 155, 60, 0.2), rgba(200, 155, 60, 0.05));
+  border: 1px solid rgba(200, 155, 60, 0.55);
+  color: var(--gold-bright); font-family: var(--font-display); font-size: 12px; font-weight: 900; letter-spacing: 0.08em;
+  box-shadow: 0 0 24px rgba(200, 155, 60, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.brand-copy { display: grid; gap: 1px; }
+.brand-copy strong { font-family: var(--font-display); font-size: 14.5px; font-weight: 700; letter-spacing: 2.2px; color: var(--text); text-transform: uppercase; }
+.brand-copy small { color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.9; }
+
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.reviews-badge {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 7px;
+  background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34d399; font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+}
+.reviews-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
+
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px;
+  background: linear-gradient(135deg, #d8ab49, #9f7525); border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 7px; color: #05060a; font-family: var(--font-display); font-size: 11.5px; font-weight: 700;
+  letter-spacing: 1.8px; text-decoration: none; text-transform: uppercase;
+  box-shadow: 0 6px 22px rgba(200, 155, 60, 0.25);
+  transition: all 0.25s ease;
+}
+.nav-cta:hover { transform: translateY(-1px); filter: brightness(1.07); box-shadow: 0 10px 28px rgba(200, 155, 60, 0.42); }
+
+/* ═══ 3. TWO-COLUMN CORPORATE SHELL ═══ */
+.page-shell {
+  position: relative;
+  z-index: 2;
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 84px clamp(14px, 2.8vw, 32px) 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+.main-col { min-width: 0; }
+
+/* Sticky Right Purchase & Buyer Protection Sidebar */
+.sidebar-col {
+  position: sticky;
+  top: 84px;
+  display: grid;
+  gap: 16px;
+}
+.buy-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 24px;
+  background: linear-gradient(165deg, rgba(14, 20, 36, 0.92), rgba(7, 10, 19, 0.97));
+  border: 1px solid var(--border-hi);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.buy-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+.buy-kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-bright); margin-bottom: 8px;
+}
+.buy-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 1px;
+  line-height: 1.25;
+}
+.buy-subtitle {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 5px;
+}
+.buy-highlight-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 18px 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(3, 5, 8, 0.65);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.buy-highlight-strip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--gold-bright);
+}
+.buy-highlight-strip span {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.buy-ledger {
+  display: grid;
+  gap: 0;
+  margin-bottom: 18px;
+}
+.buy-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+}
+.buy-row:last-child { border-bottom: none; }
+.buy-row span { color: var(--muted); }
+.buy-row strong { color: var(--text); font-weight: 700; text-align: right; }
+.buy-row strong.ok { color: #34d399; }
+.buy-row strong.gold { color: var(--gold-bright); }
+
+.buy-btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #dfB350, #9e7424);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #05060a;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(200, 155, 60, 0.32);
+  transition: all 0.25s ease;
+}
+.buy-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow: 0 16px 38px rgba(200, 155, 60, 0.48);
+}
+
+.protection-box {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+}
+.protection-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #34d399;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.protection-list {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.protection-list li { display: flex; align-items: flex-start; gap: 7px; }
+.protection-list li::before { content: "✓"; color: #10b981; font-weight: 800; }
+
+/* ═══ 4. CINEMATIC HERO BANNER ═══ */
+.hero {
+  position: relative;
+  min-height: 430px;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 46px 28px;
+  background: linear-gradient(155deg, rgba(12, 18, 32, 0.94), rgba(5, 8, 15, 0.98));
+  border: 1px solid var(--border-hi);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6);
+}
+.hero-slides { position: absolute; inset: 0; z-index: 0; }
+.hero-slide {
+  position: absolute; inset: 0; opacity: 0;
+  transition: opacity 2.2s ease, transform 8s ease;
+  background-size: contain; background-repeat: no-repeat; background-position: right 6% center;
+  filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.92)) brightness(0.62) saturate(1.18);
+  transform: scale(0.96);
+}
+.hero-slide.active { opacity: 1; transform: scale(1.04); }
+.hero-slide::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 8, 15, 0.96) 0%, rgba(5, 8, 15, 0.78) 54%, rgba(5, 8, 15, 0.25) 100%),
+    linear-gradient(180deg, rgba(5, 8, 15, 0.4) 0%, transparent 45%, rgba(5, 8, 15, 0.9) 100%);
+}
+.hero-vignette { position: absolute; inset: 0; box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.85); pointer-events: none; z-index: 1; }
+
+.hero-content {
+  position: relative; z-index: 3; width: 100%; max-width: 640px; margin-right: auto;
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+}
+.hero-brand {
+  font-family: var(--font-display); font-size: 11px; color: var(--gold);
+  letter-spacing: 5px; text-transform: uppercase; opacity: 0.9; margin-bottom: 12px;
+}
+.hero-title {
+  font-family: var(--font-display); font-size: clamp(2rem, 3.8vw, 3.2rem);
+  color: var(--text); font-weight: 900; letter-spacing: 2px; line-height: 1.12;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.9);
+}
+.hero-title .gold { color: var(--gold-bright); text-shadow: 0 0 36px rgba(245, 196, 81, 0.35); }
+
+.hero-divider { display: flex; align-items: center; gap: 14px; margin: 18px 0; }
+.hero-divider .hd-line { width: 64px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+.hero-divider .hd-diamond { width: 9px; height: 9px; border: 1px solid var(--gold); transform: rotate(45deg); position: relative; }
+.hero-divider .hd-diamond::after { content: ''; position: absolute; inset: 2px; background: var(--gold); }
+
+.hero-sub {
+  font-size: 12px; font-weight: 600; color: var(--muted);
+  letter-spacing: 3px; text-transform: uppercase;
+}
+.hero-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+.h-chip {
+  padding: 6px 13px; border-radius: 6px;
+  background: rgba(8, 12, 21, 0.82); border: 1px solid var(--border);
+  backdrop-filter: blur(10px); font-size: 12px; font-weight: 600; color: var(--text);
+}
+.h-chip span { color: var(--muted); margin-right: 6px; font-weight: 500; }
+.h-chip.exclusive { border-color: rgba(245, 196, 81, 0.5); color: var(--gold-bright); background: rgba(245, 196, 81, 0.1); }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn-gold {
+  padding: 12px 24px; border-radius: 7px; font-family: var(--font-display); font-size: 11.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; text-decoration: none; cursor: pointer;
+  background: linear-gradient(135deg, #d8ab49, #9c7426); color: #05060a;
+  border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 10px 28px rgba(200, 155, 60, 0.25);
+  transition: all 0.25s ease;
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(200, 155, 60, 0.42); filter: brightness(1.06); }
+.btn-outline {
+  padding: 12px 22px; border-radius: 7px; font-family: var(--font-display); font-size: 11.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; text-decoration: none; cursor: pointer;
+  background: rgba(8, 12, 21, 0.72); color: var(--text); border: 1px solid var(--border-hi);
+  backdrop-filter: blur(8px); transition: all 0.25s ease;
+}
+.btn-outline:hover { background: rgba(200, 155, 60, 0.14); border-color: var(--gold-bright); transform: translateY(-2px); }
+
+/* Section Ornament Heading */
+.section-head { margin: 44px 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.section-head h2 { font-family: var(--font-display); color: var(--gold); font-size: 1.25rem; letter-spacing: 3px; font-weight: 700; text-transform: uppercase; }
+.section-head .count { color: var(--muted); font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; }
+
+/* ═══ 5. ACCOUNT OVERVIEW & VAULT DASHBOARD ═══ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.stat-card {
+  position: relative; overflow: hidden; border-radius: 12px; padding: 18px 10px; text-align: center;
+  background: linear-gradient(160deg, rgba(13, 19, 34, 0.85), rgba(7, 11, 20, 0.94));
+  backdrop-filter: blur(16px); border: 1px solid var(--border);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.stat-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200, 155, 60, 0.5), transparent);
+}
+.stat-card:hover { transform: translateY(-3px); border-color: var(--border-hi); box-shadow: 0 12px 30px rgba(200, 155, 60, 0.1); }
+.stat-card .val { font-family: var(--font-display); font-size: clamp(1.45rem, 2.2vw, 1.85rem); font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.stat-card .lbl { color: var(--muted); font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-top: 5px; }
+.stat-card.gold .val { color: var(--gold-bright); text-shadow: 0 0 20px rgba(245, 196, 81, 0.25); }
+.stat-card.muted { opacity: 0.52; }
+
+.grid-2 { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 14px; margin-top: 14px; }
+.panel {
+  padding: 22px; border-radius: 14px;
+  background: linear-gradient(160deg, rgba(13, 19, 34, 0.8), rgba(8, 12, 21, 0.94));
+  backdrop-filter: blur(16px); border: 1px solid var(--border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+.panel h3 { font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+.panel .sub { color: var(--muted); font-size: 12px; margin: 4px 0 15px; }
+
+.rbar { display: flex; gap: 3px; height: 10px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.04); padding: 2px; border: 1px solid var(--border-subtle); }
+.rbar i { display: block; min-width: 6px; height: 100%; border-radius: 999px; background: var(--rc); box-shadow: 0 0 10px var(--rg); }
+.rbar.thin { height: 8px; padding: 1px; }
+
+.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin-top: 14px; }
+.legend button {
+  display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 8px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); font-size: 12px; font-weight: 600;
+  transition: all 0.2s ease;
+}
+.legend button:hover { border-color: var(--rc); background: rgba(255, 255, 255, 0.05); transform: translateY(-1px); }
+.legend .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rc); box-shadow: 0 0 10px var(--rc); flex-shrink: 0; }
+.legend em { margin-left: auto; font-style: normal; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+
+.dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.dl div { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border-subtle); }
+.dl div:nth-last-child(-n+2) { border-bottom: none; }
+.dl dt { color: var(--muted); font-size: 12px; }
+.dl dd { font-size: 12.5px; font-weight: 700; text-align: right; color: var(--text); }
+.dl dd.gold { color: var(--gold-bright); }
+
+.matrix { display: grid; gap: 13px; margin-top: 6px; }
+.mrow { display: grid; grid-template-columns: 70px 1fr 34px; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.mrow b { color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+
+.series-groups { display: grid; gap: 8px; }
+.series-group { border-radius: 8px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); transition: border-color 0.2s; }
+.series-group[open] { border-color: var(--border-hi); background: rgba(200, 155, 60, 0.05); }
+.series-group summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 13px; cursor: pointer; list-style: none; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em;
+}
+.series-group summary::-webkit-details-marker { display: none; }
+.series-group summary::after { content: "+"; color: var(--gold); font-size: 15px; }
+.series-group[open] summary::after { content: "−"; }
+.series-group summary span { display: flex; align-items: center; gap: 8px; }
+.series-group summary em { margin-left: auto; color: var(--gold); font-style: normal; font-variant-numeric: tabular-nums; }
+.series-group p { padding: 0 13px 11px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+.seasons {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px; max-height: 215px; overflow-y: auto; padding-right: 4px;
+}
+.season {
+  padding: 8px 10px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle);
+  font-size: 11px; color: var(--muted);
+}
+.season b { display: block; color: var(--text); font-size: 12.5px; margin-bottom: 2px; }
+.season.pass { border-color: rgba(200, 155, 60, 0.42); background: linear-gradient(180deg, rgba(200, 155, 60, 0.1), rgba(200, 155, 60, 0.02)); }
+.season .tag { display: inline-block; margin-top: 3px; color: var(--gold-bright); font-size: 9.5px; font-weight: 800; }
+
+/* Notable & Rare Showcase Carousel */
+.hl {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(154px, 172px); gap: 13px;
+  overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x proximity;
+}
+.hl .skin-card { scroll-snap-align: start; }
+
+/* ═══ 6. STICKY VAULT EXPLORER TOOLBAR ═══ */
+.toolbar {
+  position: sticky; top: 64px; z-index: 35; margin-top: 10px; padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(6, 10, 18, 0.92);
+  border: 1px solid var(--border-hi);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+.tb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tb-row + .tb-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+
+.tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  padding: 7px 13px; border-radius: 7px; border: 1px solid var(--border-subtle);
+  background: rgba(13, 19, 34, 0.65); color: var(--muted);
+  font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.2s;
+}
+.tab span { margin-left: 5px; opacity: 0.72; font-variant-numeric: tabular-nums; }
+.tab:hover { color: var(--text); border-color: var(--border-hi); }
+.tab[aria-pressed="true"] {
+  background: linear-gradient(135deg, #d8ab49, #9c7426); color: #05060a; border-color: var(--gold-bright);
+  box-shadow: 0 4px 16px rgba(200, 155, 60, 0.28);
+}
+
+.search-wrap { position: relative; flex: 1; min-width: 190px; }
+.search-input {
+  width: 100%; height: 36px; padding: 0 34px 0 36px;
+  background: rgba(10, 16, 30, 0.8); border: 1px solid var(--border); border-radius: 7px;
+  color: var(--text); font-size: 12.5px; outline: none; transition: border-color 0.25s, box-shadow 0.25s;
+}
+.search-input::placeholder { color: var(--faint); }
+.search-input:focus { border-color: var(--gold); box-shadow: 0 0 18px rgba(200, 155, 60, 0.14); }
+.search-icon { position: absolute; left: 11px; top: 10px; width: 15px; height: 15px; fill: var(--muted); pointer-events: none; }
+.search-clear {
+  position: absolute; right: 9px; top: 7px; background: none; border: none; color: var(--muted);
+  font-size: 17px; cursor: pointer; display: none; line-height: 1;
+}
+.search-clear.show { display: block; }
+.search-clear:hover { color: var(--gold); }
+
+/* Sort & View Density Controls */
+.view-controls { display: flex; align-items: center; gap: 8px; }
+.sort-select {
+  height: 36px; padding: 0 12px; border-radius: 7px;
+  background: rgba(13, 19, 34, 0.85); border: 1px solid var(--border);
+  color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; outline: none;
+}
+.sort-select:hover, .sort-select:focus { border-color: var(--gold); }
+.density-group { display: inline-flex; border-radius: 7px; overflow: hidden; border: 1px solid var(--border); }
+.density-btn {
+  padding: 7px 11px; background: rgba(13, 19, 34, 0.65); border: none; color: var(--muted);
+  font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+}
+.density-btn[aria-pressed="true"] { background: rgba(200, 155, 60, 0.2); color: var(--gold-bright); }
+
+.rfilters { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; align-items: center; }
+.rf {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); color: var(--muted);
+  font-size: 11px; font-weight: 700; transition: all 0.18s;
+}
+.rf .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rc, var(--gold)); }
+.rf em { font-style: normal; opacity: 0.72; font-variant-numeric: tabular-nums; }
+.rf:hover { border-color: var(--border-hi); color: var(--text); }
+.rf[aria-pressed="true"] {
+  border-color: var(--rc, var(--gold)); color: var(--text);
+  background: color-mix(in srgb, var(--rc, var(--gold)) 18%, transparent);
+}
+.series-filter-label { margin-left: 4px; color: var(--gold); font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.results { color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; margin-left: auto; }
+
+/* ═══ 7. ULTRA-LUXURY 3D TILT + SPECULAR SHEEN COSMETIC CARDS ═══ */
+.inv { margin-top: 32px; scroll-margin-top: 195px; }
+.inv-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.inv-head h3 { font-family: var(--font-display); font-size: 16.5px; font-weight: 700; letter-spacing: 2.5px; color: var(--text); text-transform: uppercase; }
+.inv-head p { color: var(--gold); font-size: 11.5px; font-weight: 700; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+
+.skin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  gap: 13px;
+  perspective: 900px;
+}
+body.compact-mode .skin-grid {
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 9px;
+}
+
+.skin-card {
+  --rc: var(--other); --rg: var(--other-glow);
+  --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg;
+  position: relative; border-radius: 12px; overflow: hidden; cursor: pointer;
+  background: #080d18; border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex; flex-direction: column;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.18s ease-out, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+/* Top Rarity Laser Bar */
+.skin-card::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--rc), transparent); z-index: 4;
+}
+/* Holographic Mouse-Follow Specular Light Sheen */
+.skin-sheen {
+  position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: 0;
+  background: radial-gradient(circle 120px at var(--mx) var(--my), rgba(255, 255, 255, 0.18), rgba(200, 155, 60, 0.08) 45%, transparent 75%);
+  transition: opacity 0.25s ease;
+}
+.skin-card:hover .skin-sheen { opacity: 1; }
+.skin-card:hover {
+  border-color: var(--rc);
+  box-shadow: 0 16px 38px var(--rg), 0 0 0 1px color-mix(in srgb, var(--rc) 35%, transparent);
+  z-index: 5;
+}
+
+.skin-img-wrap {
+  position: relative; aspect-ratio: 1; overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, var(--rg), transparent 72%), #0a0f1c;
+}
+.skin-img-wrap::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(200, 155, 60, 0.09) 50%, transparent 70%);
+  animation: shimmer 1.8s ease-in-out infinite; z-index: 1;
+}
+.skin-img-wrap.loaded::before { display: none; }
+@keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+.skin-img-wrap img {
+  position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px);
+  object-fit: contain; display: block;
+  opacity: 0; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+}
+.skin-img-wrap img.shown { opacity: 1; }
+.skin-card:hover .skin-img-wrap img { transform: scale(1.08); }
+.skin-img-wrap.missing::after {
+  content: "?"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--font-display); font-size: 26px; color: var(--faint);
+}
+
+/* Series Badge */
+.skin-card[data-series]:not([data-series=""])::after {
+  content: attr(data-series);
+  position: absolute; top: 8px; right: 8px; z-index: 3;
+  padding: 2px 6px; border-radius: 4px;
+  background: rgba(3, 5, 8, 0.86); border: 1px solid var(--border-hi);
+  font-size: 8px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text);
+}
+
+.skin-overlay {
+  padding: 9px 10px 10px;
+  background: linear-gradient(180deg, rgba(6, 10, 18, 0.88), rgba(3, 5, 8, 0.99));
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
+}
+.skin-name {
+  color: var(--text); font-size: 12px; font-weight: 600; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+body.compact-mode .skin-name { font-size: 11px; -webkit-line-clamp: 1; }
+.rarity-tag {
+  align-self: flex-start;
+  font-size: 8.5px; font-weight: 800; color: var(--rc); text-transform: uppercase; letter-spacing: 1.3px;
+  padding: 2px 7px; border: 1px solid color-mix(in srgb, var(--rc) 55%, transparent); border-radius: 3px;
+  background: rgba(3, 5, 8, 0.78); text-shadow: 0 0 8px var(--rg);
+}
+body.compact-mode .rarity-tag { font-size: 7.5px; padding: 1px 5px; }
+
+/* Rarity & Series Colors */
+.r-exclusive { --rc: var(--exclusive); --rg: var(--exclusive-glow); }
+.r-mythic { --rc: var(--mythic); --rg: var(--mythic-glow); }
+.r-legendary { --rc: var(--legendary); --rg: var(--legendary-glow); }
+.r-epic { --rc: var(--epic); --rg: var(--epic-glow); }
+.r-rare { --rc: var(--rare); --rg: var(--rare-glow); }
+.r-uncommon { --rc: var(--uncommon); --rg: var(--uncommon-glow); }
+.r-common { --rc: var(--common); --rg: var(--common-glow); }
+.r-other { --rc: var(--other); --rg: var(--other-glow); }
+.r-marvel { --rc: var(--marvel); }
+.r-dc { --rc: var(--dc); }
+.r-star-wars { --rc: var(--star-wars); }
+.r-gaming-legends { --rc: var(--gaming-legends); }
+.r-icon { --rc: var(--icon); }
+
+.skin-card.r-exclusive { border-color: rgba(245, 196, 81, 0.5); box-shadow: 0 0 28px rgba(245, 196, 81, 0.16); }
+
+/* Scroll Reveal */
+.fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Empty Search State */
+.no-results {
+  text-align: center; padding: 54px 20px; color: var(--muted);
+  font-family: var(--font-display); font-size: 14px; letter-spacing: 2px;
+  border: 1px dashed var(--border); border-radius: 12px; margin-top: 26px;
+}
+
+/* Footer */
+.footer { text-align: center; padding: 50px 20px 44px; position: relative; z-index: 2; border-top: 1px solid var(--border); }
+.footer .brand { display: block; font-family: var(--font-display); color: var(--gold); font-size: 1.2rem; font-weight: 700; letter-spacing: 6px; }
+.footer .tagline { color: var(--muted); font-size: 10.5px; letter-spacing: 3.5px; text-transform: uppercase; margin-top: 8px; }
+.footer .legal { color: var(--faint); font-size: 11px; margin-top: 16px; max-width: 680px; margin-inline: auto; }
+
+/* ═══ FULLSCREEN LIGHTBOX INSPECTOR ═══ */
+.lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(2, 4, 8, 0.95); z-index: 1000;
+  flex-direction: column; justify-content: center; align-items: center; cursor: pointer;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 20px;
+}
+.lightbox.active { display: flex; }
+.lightbox img { max-width: min(90%, 440px); max-height: 66vh; object-fit: contain; filter: drop-shadow(0 0 65px rgba(200, 155, 60, 0.3)); animation: lbIn 0.28s ease; }
+@keyframes lbIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.lb-meta {
+  margin-top: 22px; text-align: center; background: rgba(10, 15, 28, 0.92);
+  padding: 14px 34px; border-radius: 10px; border: 1px solid var(--border-hi);
+}
+.lb-name { color: var(--text); font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: 2px; }
+.lb-sub { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-top: 4px; }
+.lb-close { position: fixed; top: 20px; right: 28px; color: var(--muted); font-size: 2.2rem; cursor: pointer; z-index: 1001; transition: color 0.2s; }
+.lb-close:hover { color: var(--gold); }
+
+/* ═══ FLOATING MUSIC BUTTON ═══ */
+.music-btn {
+  position: fixed; bottom: 20px; right: 20px; z-index: 100; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(200, 155, 60, 0.38); background: rgba(6, 10, 18, 0.9);
+  backdrop-filter: blur(12px); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 1.15rem; transition: all 0.3s;
+}
+.music-btn:hover { border-color: var(--gold-bright); box-shadow: 0 0 22px rgba(200, 155, 60, 0.28); }
+.music-btn.playing { animation: pulse 2s ease-in-out infinite; color: var(--gold-bright); }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(200, 155, 60, 0.28); } 50% { box-shadow: 0 0 0 11px rgba(200, 155, 60, 0); } }
+
+@media (max-width: 1120px) {
+  .page-shell { grid-template-columns: 1fr; }
+  .sidebar-col { position: static; order: -1; }
+}
+@media (max-width: 820px) {
+  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .reviews-badge { display: none; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .dl { grid-template-columns: 1fr; }
+  .dl div:nth-last-child(2) { border-bottom: 1px solid var(--border-subtle); }
+  .skin-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .hero-actions .btn-gold, .hero-actions .btn-outline { width: 100%; text-align: center; }
+  .results { margin-left: 0; width: 100%; }
+}
+
+/* ═══ VALORANT'a özel eklemeler (marka stili yukarıdaki Fortnite CSS'inden gelir) ═══ */
+.skin-card{--rc:#ff4655;--rg:rgba(255,70,85,.28)}
+.skin-card.cat-agents{--rc:#a78bfa;--rg:rgba(167,139,250,.3)}
+.skin-card.cat-buddies{--rc:#38bdf8;--rg:rgba(56,189,248,.28)}
+.stat-card.skins,.stat-card.knives{--tone:#ff4655}.stat-card.agents{--tone:#a78bfa}.stat-card.level{--tone:#38bdf8}.stat-card.rank{--tone:#f5c451}
+.stat-card::before{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tone,#c89b3c) 70%,transparent),transparent)}
+.stat-card .val{color:var(--tone,var(--text))}
+.stat-card.text .val{font-size:clamp(1rem,1.7vw,1.3rem);line-height:1.75}
+.stats-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.dl.one{grid-template-columns:1fr}
+.dl.one div:nth-last-child(2){border-bottom:1px solid var(--border-subtle)}
+.skin-img-wrap.wide{aspect-ratio:16/10}
+.skin-img-wrap.wide img{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
+.skin-img-wrap.tall{aspect-ratio:4/3}
+.skin-img-wrap.tall img{inset:0 8px;width:calc(100% - 16px);height:100%;object-position:center bottom}
+.skin-grid.g-wide{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.skin-grid.g-agents{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+body.compact-mode .skin-grid.g-wide{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+body.compact-mode .skin-grid.g-agents{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.hl.wide{grid-auto-columns:minmax(230px,270px)}
+.lightbox img.wide{max-width:min(92%,900px)}
+@media (max-width:600px){.stats-grid{grid-template-columns:repeat(2,1fr)}.skin-grid.g-wide,.skin-grid.g-agents{grid-template-columns:repeat(2,1fr)}.hl.wide{grid-auto-columns:220px}}
+</style>
+</head>
+<body>
+
+
+<div class="bg-anim"></div>
+<div class="particles" id="particles"></div>
+
+<header class="topbar">
+  <a href="#" class="brand">
+    <span class="brand-crest">G2G</span>
+    <span class="brand-copy"><strong>GO2GAME</strong><small>Verified Locker Vault</small></span>
+  </a>
+  <div class="top-actions">
+    <span class="reviews-badge">★ 500+ Reviews · Verified Seller</span>
+    <a href="https://www.eldorado.gg/users/Go2Game/shop/Account" class="nav-cta" target="_blank" rel="noopener noreferrer">Buy on Eldorado ↗</a>
+  </div>
+</header>
+
+<div class="page-shell">
+  <main class="main-col">
+
+    <section class="hero">
+      <div class="hero-slides">
+<div class="hero-slide active" style="background-image:url('https://media.valorant-api.com/weaponskinchromas/4ffc402b-4710-d60e-e1a9-46ad68c26191/fullrender.png')"></div><div class="hero-slide" style="background-image:url('https://media.valorant-api.com/weaponskinchromas/ae57ad7b-4d9c-3931-8df6-6387f6d0411e/fullrender.png')"></div><div class="hero-slide" style="background-image:url('https://media.valorant-api.com/weaponskinchromas/0c12c2f9-47e0-698d-f091-4398c43b4ace/fullrender.png')"></div>      </div>
+      <div class="hero-vignette"></div>
+      <div class="hero-content">
+        <div class="hero-brand">GO2GAME Collector Vault</div>
+        <h1 class="hero-title"><span class="gold">84 Weapon Skins</span><br>VALORANT Account</h1>
+        <div class="hero-divider"><div class="hd-line"></div><div class="hd-diamond"></div><div class="hd-line"></div></div>
+        <div class="hero-sub">24 Agents · 7 Knives · EU</div>
+        <div class="hero-chips">
+          <div class="h-chip"><span>Region</span>EU</div>
+          <div class="h-chip"><span>Rank</span>11</div>
+          <div class="h-chip"><span>Level</span>100</div>
+<div class="h-chip exclusive">★ 7 Knives</div>        </div>
+        <div class="hero-actions">
+          <a href="https://www.eldorado.gg/users/Go2Game/shop/Account" class="btn-gold" target="_blank" rel="noopener noreferrer">Purchase on Eldorado ↗</a>
+          <a href="#locker" class="btn-outline">Explore Locker</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head"><h2>Account Overview</h2><span class="count">Verified Locker Metrics</span></div>
+    <div class="stats-grid">
+<div class="stat-card skins"><div class="val">84</div><div class="lbl">Weapon skins</div></div><div class="stat-card knives"><div class="val">7</div><div class="lbl">Knives</div></div><div class="stat-card agents"><div class="val">24</div><div class="lbl">Agents</div></div><div class="stat-card level"><div class="val">100</div><div class="lbl">Account level</div></div><div class="stat-card rank text"><div class="val">11</div><div class="lbl">Current rank</div></div>    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Inventory Overview</h3>
+        <p class="sub">181 listed items across weapon skins, agents and gun buddies.</p>
+        <dl class="dl one"><div><dt>Knives</dt><dd>7</dd></div><div><dt>Weapon Skins</dt><dd>77</dd></div><div><dt>Agents</dt><dd>24</dd></div><div><dt>Gun Buddies</dt><dd>73</dd></div></dl>
+      </div>
+      <div class="panel">
+        <h3>Account Details</h3>
+        <p class="sub">Key facts and available balances.</p>
+        <dl class="dl"><div><dt>Region</dt><dd>EU</dd></div><div><dt>Account level</dt><dd>100</dd></div><div><dt>Rank</dt><dd>11</dd></div><div><dt>Total VP spent</dt><dd>55,200 VP</dd></div><div><dt>Current VP</dt><dd>305 VP</dd></div><div><dt>Radianite Points</dt><dd>40</dd></div></dl>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Notable &amp; Rare Showcase</h2><span class="count">Click any card to inspect</span></div>
+    <div class="hl wide"><article class="skin-card cat-knives" data-name="keys to elysium" data-rank="1" data-cat="Featured">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/4ffc402b-4710-d60e-e1a9-46ad68c26191/fullrender.png" alt="Keys to Elysium" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Keys to Elysium</span></div>
+</article><article class="skin-card cat-knives" data-name="recon balisong" data-rank="2" data-cat="Featured">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/ae57ad7b-4d9c-3931-8df6-6387f6d0411e/fullrender.png" alt="Recon Balisong" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Recon Balisong</span></div>
+</article><article class="skin-card cat-knives" data-name="verdant cafe chef&#39;s knife" data-rank="3" data-cat="Featured">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/0c12c2f9-47e0-698d-f091-4398c43b4ace/fullrender.png" alt="Verdant Cafe Chef&#39;s Knife" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Verdant Cafe Chef&#39;s Knife</span></div>
+</article><article class="skin-card cat-knives" data-name="waveform" data-rank="4" data-cat="Featured">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/84eafd91-4e6b-0720-7c55-6484cbb732b8/fullrender.png" alt="Waveform" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Waveform</span></div>
+</article><article class="skin-card cat-knives" data-name="suit of aeris" data-rank="5" data-cat="Featured">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/4126d4b1-4371-a64d-0fbf-20baa6891a3f/fullrender.png" alt="Suit of Aeris" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Suit of Aeris</span></div>
+</article><article class="skin-card cat-knives" data-name="velocity karambit" data-rank="6" data-cat="Featured">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/c77c71e4-464b-2d62-bb8b-f49b14f8c7cb/fullrender.png" alt="Velocity Karambit" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Velocity Karambit</span></div>
+</article></div>
+
+    <div class="section-head" id="locker"><h2>Vault Explorer</h2><span class="count">181 Items in Account</span></div>
+    <div class="toolbar">
+      <div class="tb-row">
+        <div class="tabs" role="group" aria-label="Inventory category">
+          <button type="button" class="tab" data-section="all" aria-pressed="true">All<span>181</span></button>
+<button type="button" class="tab" data-section="knives" aria-pressed="false">Knives<span>7</span></button><button type="button" class="tab" data-section="skins" aria-pressed="false">Weapon Skins<span>77</span></button><button type="button" class="tab" data-section="agents" aria-pressed="false">Agents<span>24</span></button><button type="button" class="tab" data-section="buddies" aria-pressed="false">Gun Buddies<span>73</span></button>        </div>
+        <div class="search-wrap">
+          <input type="search" class="search-input" id="search" placeholder="Search skins, agents and buddies..." autocomplete="off" spellcheck="false" aria-label="Search inventory">
+          <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <button type="button" class="search-clear" id="searchClear">&times;</button>
+        </div>
+        <div class="view-controls">
+          <select class="sort-select" id="sortSelect" aria-label="Sort items">
+            <option value="default">Sort: Default</option>
+            <option value="az">Sort: A – Z</option>
+          </select>
+          <div class="density-group" role="group" aria-label="Grid density">
+            <button type="button" class="density-btn" data-density="grid" aria-pressed="true">Grid</button>
+            <button type="button" class="density-btn" data-density="compact" aria-pressed="false">Compact</button>
+          </div>
+        </div>
+      </div>
+      <div class="tb-row"><div class="results" id="results" aria-live="polite">Showing 181 of 181 items</div></div>
+    </div>
+
+    <section class="inv" data-section="knives" id="knives">
+      <div class="inv-head"><h3>Knives</h3><p data-count data-total="7" data-unit="items">7 items</p></div>
+      <div class="skin-grid g-wide"><article class="skin-card fade-in cat-knives" data-name="keys to elysium" data-rank="1" data-cat="Knives">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/4ffc402b-4710-d60e-e1a9-46ad68c26191/fullrender.png" alt="Keys to Elysium" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Keys to Elysium</span></div>
+</article><article class="skin-card fade-in cat-knives" data-name="recon balisong" data-rank="2" data-cat="Knives">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/ae57ad7b-4d9c-3931-8df6-6387f6d0411e/fullrender.png" alt="Recon Balisong" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Recon Balisong</span></div>
+</article><article class="skin-card fade-in cat-knives" data-name="verdant cafe chef&#39;s knife" data-rank="3" data-cat="Knives">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/0c12c2f9-47e0-698d-f091-4398c43b4ace/fullrender.png" alt="Verdant Cafe Chef&#39;s Knife" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Verdant Cafe Chef&#39;s Knife</span></div>
+</article><article class="skin-card fade-in cat-knives" data-name="waveform" data-rank="4" data-cat="Knives">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/84eafd91-4e6b-0720-7c55-6484cbb732b8/fullrender.png" alt="Waveform" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Waveform</span></div>
+</article><article class="skin-card fade-in cat-knives" data-name="suit of aeris" data-rank="5" data-cat="Knives">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/4126d4b1-4371-a64d-0fbf-20baa6891a3f/fullrender.png" alt="Suit of Aeris" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Suit of Aeris</span></div>
+</article><article class="skin-card fade-in cat-knives" data-name="velocity karambit" data-rank="6" data-cat="Knives">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/c77c71e4-464b-2d62-bb8b-f49b14f8c7cb/fullrender.png" alt="Velocity Karambit" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Velocity Karambit</span></div>
+</article><article class="skin-card fade-in cat-knives" data-name="sky reaper sword" data-rank="7" data-cat="Knives">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/04a5fcc8-4ae0-2154-2da6-d6967872e1b6/fullrender.png" alt="Sky Reaper Sword" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Sky Reaper Sword</span></div>
+</article></div>
+    </section>
+    <section class="inv" data-section="skins" id="skins">
+      <div class="inv-head"><h3>Weapon Skins</h3><p data-count data-total="77" data-unit="items">77 items</p></div>
+      <div class="skin-grid g-wide"><article class="skin-card fade-in cat-skins" data-name="phaseguard ghost" data-rank="1" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/8e962a20-4b7e-1bce-272d-57b76db8624e/fullrender.png" alt="Phaseguard Ghost" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Phaseguard Ghost</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="aeris guardian" data-rank="2" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/6516c969-4d41-0b48-f1df-fc8094b8e46d/fullrender.png" alt="Aeris Guardian" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Aeris Guardian</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="aeris bandit" data-rank="3" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/f3630728-4219-5c04-5d0e-29895c83f1ce/fullrender.png" alt="Aeris Bandit" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Aeris Bandit</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="imperium operator" data-rank="4" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/4ab4116b-4fec-351b-3984-1d99bcd997dd/fullrender.png" alt="Imperium Operator" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Imperium Operator</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="blastx phantom" data-rank="5" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/0c6f30f3-4ed4-b113-6aaa-139e218f9dc6/fullrender.png" alt="BlastX Phantom" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">BlastX Phantom</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="spectrum bulldog" data-rank="6" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/8193b0d6-4f05-42f0-88fc-a9a8fca32f51/fullrender.png" alt="Spectrum Bulldog" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Spectrum Bulldog</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="champions 2024 phantom" data-rank="7" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/3e4ff383-493d-4f52-ba0b-6a9df9e6bef8/fullrender.png" alt="Champions 2024 Phantom" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Champions 2024 Phantom</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="spectrum phantom" data-rank="8" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/e9014a77-4a74-4ea7-999c-44b0d0f84daa/fullrender.png" alt="Spectrum Phantom" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Spectrum Phantom</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="neo frontier sheriff" data-rank="9" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/6c75e3ae-4500-a127-b0ab-349cd9583539/fullrender.png" alt="Neo Frontier Sheriff" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Neo Frontier Sheriff</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="aeris marshal" data-rank="10" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/35927f01-4500-9f9c-82d2-61b8d474ec41/fullrender.png" alt="Aeris Marshal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Aeris Marshal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="spectrum classic" data-rank="11" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/e6a6ea31-4a05-8889-b065-d09a536afffd/fullrender.png" alt="Spectrum Classic" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Spectrum Classic</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="aeris vandal" data-rank="12" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/aff9bc95-4c4f-8e5f-2325-1cbff7aa7bfd/fullrender.png" alt="Aeris Vandal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Aeris Vandal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="holo meridian vandal" data-rank="13" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/aa6c599d-42a6-326d-5c4a-3895308ddfb6/fullrender.png" alt="Holo Meridian Vandal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Holo Meridian Vandal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="neo frontier marshal" data-rank="14" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/71d1a8d4-4345-dcab-e5d1-ac9f78ca7c4f/fullrender.png" alt="Neo Frontier Marshal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Neo Frontier Marshal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="spectrum guardian" data-rank="15" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/52dd7feb-4e82-2fcb-c341-2aa308321064/fullrender.png" alt="Spectrum Guardian" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Spectrum Guardian</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="ion sheriff" data-rank="16" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/d3f81911-44e7-f0c1-cc6c-34bda3bff6d3/fullrender.png" alt="Ion Sheriff" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Ion Sheriff</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="reaver operator" data-rank="17" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/27865910-4dd4-845f-8671-92988cc1c996/fullrender.png" alt="Reaver Operator" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Reaver Operator</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="origin vandal" data-rank="18" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/de2a2b29-4a65-459e-a822-ccacbff53d46/fullrender.png" alt="Origin Vandal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Origin Vandal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="bolt outlaw" data-rank="19" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/3d67c5cf-4e49-6262-c39f-2f8526f7cfd0/fullrender.png" alt="Bolt Outlaw" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Bolt Outlaw</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="velocity spectre" data-rank="20" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/b4d73cba-4dba-8f6b-d45f-0ea4754bd0be/fullrender.png" alt="Velocity Spectre" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Velocity Spectre</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="verdant cafe bulldog" data-rank="21" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/2e0f85e1-4315-7660-4a61-7b989499abea/fullrender.png" alt="Verdant Cafe Bulldog" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Verdant Cafe Bulldog</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="sky reaper vandal" data-rank="22" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/3a51ee30-489b-338c-8395-14a354782b8c/fullrender.png" alt="Sky Reaper Vandal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Sky Reaper Vandal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="keys to elysium vandal" data-rank="23" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/a4b8fc11-4a97-42b1-47d5-aa9603740161/fullrender.png" alt="Keys to Elysium Vandal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Keys to Elysium Vandal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="velocity bulldog" data-rank="24" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/e4e3aa91-444c-38d4-f485-e9a562d32d95/fullrender.png" alt="Velocity Bulldog" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Velocity Bulldog</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="bubble pop judge" data-rank="25" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/23a2ff85-4020-ea27-3eb0-e39abf98e12d/fullrender.png" alt="Bubble Pop Judge" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Bubble Pop Judge</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="bubble pop vandal" data-rank="26" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/826e4d90-4a87-6ef3-3617-39b0dd20051f/fullrender.png" alt="Bubble Pop Vandal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Bubble Pop Vandal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="keys to elysium outlaw" data-rank="27" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/1d816974-4409-eb19-9697-4ca6985b93e6/fullrender.png" alt="Keys to Elysium Outlaw" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Keys to Elysium Outlaw</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="sky reaper spectre" data-rank="28" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/89bc153c-4f73-55ca-53ac-27bfda5b99bf/fullrender.png" alt="Sky Reaper Spectre" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Sky Reaper Spectre</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="velocity shorty" data-rank="29" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/a1f3c919-432c-05f4-0afe-52a3a9c2475c/fullrender.png" alt="Velocity Shorty" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Velocity Shorty</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="keys to elysium sheriff" data-rank="30" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/b59fad8f-4d71-09df-fe12-d79c4f9d5d77/fullrender.png" alt="Keys to Elysium Sheriff" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Keys to Elysium Sheriff</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="verdant cafe classic" data-rank="31" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/c0b3b15b-473a-71e1-8471-348b66f1259f/fullrender.png" alt="Verdant Cafe Classic" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Verdant Cafe Classic</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="velocity phantom" data-rank="32" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/c95606ea-47a0-9a37-2d4c-9ab1f90f68bd/fullrender.png" alt="Velocity Phantom" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Velocity Phantom</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="keys to elysium ares" data-rank="33" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/8c219c09-479c-6f0e-a8cc-668f4a9e9d22/fullrender.png" alt="Keys to Elysium Ares" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Keys to Elysium Ares</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="sky reaper bucky" data-rank="34" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/d34ae01e-468e-5e37-448b-f491dbe1f0ef/fullrender.png" alt="Sky Reaper Bucky" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Sky Reaper Bucky</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="sky reaper ghost" data-rank="35" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/9b37dede-4d2d-4fe1-e846-ea85b259adda/fullrender.png" alt="Sky Reaper Ghost" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Sky Reaper Ghost</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="bubble pop guardian" data-rank="36" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/26e3feb2-40cb-20ae-8be6-729ba01ae62f/fullrender.png" alt="Bubble Pop Guardian" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Bubble Pop Guardian</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="verdant cafe stinger" data-rank="37" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/c9580b87-4f21-5b5b-f447-f8985526aafd/fullrender.png" alt="Verdant Cafe Stinger" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Verdant Cafe Stinger</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="verdant cafe vandal" data-rank="38" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/fea30a69-4b86-2a75-a97b-d1949cfc4d41/fullrender.png" alt="Verdant Cafe Vandal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Verdant Cafe Vandal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="hydrodip frenzy" data-rank="39" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/64a91991-4961-fde1-e848-ddae6ce13c89/fullrender.png" alt="Hydrodip Frenzy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Hydrodip Frenzy</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="galleria warden" data-rank="40" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/deb6d1b0-4a31-ba38-a1f1-f8965af2aee3/fullrender.png" alt="Galleria Warden" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Galleria Warden</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="insidious phantom" data-rank="41" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/49bb22d3-4765-6c8b-33ee-758bb22afacd/fullrender.png" alt="Insidious Phantom" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Insidious Phantom</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="gourmand outlaw" data-rank="42" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/52374aea-4db0-3dd2-105d-a9a9031867af/fullrender.png" alt="Gourmand Outlaw" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Gourmand Outlaw</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="hydrodip bucky" data-rank="43" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/d06a6708-48ad-d071-eae1-92be53894cb5/fullrender.png" alt="Hydrodip Bucky" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Hydrodip Bucky</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="last stop guardian" data-rank="44" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/a9af310d-479f-9a8b-0fb1-95b9a021646a/fullrender.png" alt="Last Stop Guardian" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Last Stop Guardian</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="schema stinger" data-rank="45" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/6d4c4e7b-4936-166b-f4c2-e8b01b5130fc/fullrender.png" alt="Schema Stinger" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Schema Stinger</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="last stop sheriff" data-rank="46" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/00953c82-4f18-09a1-bf69-00b425ad7345/fullrender.png" alt="Last Stop Sheriff" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Last Stop Sheriff</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="convergence stinger" data-rank="47" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/caaaf3de-46cd-35bb-7ad7-d080c5b69365/fullrender.png" alt="Convergence Stinger" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Convergence Stinger</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="crash out spectre" data-rank="48" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/85200e05-4ee9-2fb8-ac87-0183db2100b9/fullrender.png" alt="Crash Out Spectre" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Crash Out Spectre</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="bumble brigade ghost" data-rank="49" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/aea32013-4370-09f8-e7a6-4fba9d663aa3/fullrender.png" alt="Bumble Brigade Ghost" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Bumble Brigade Ghost</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="intertwine shorty" data-rank="50" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/81ea2bb0-40ab-616c-55d1-308a1f7ba7d8/fullrender.png" alt="Intertwine Shorty" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Intertwine Shorty</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="crash out stinger" data-rank="51" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/6aafb330-4ce9-1545-182b-6fb28a805140/fullrender.png" alt="Crash Out Stinger" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Crash Out Stinger</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="schema vandal" data-rank="52" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/cdac9211-4b19-09df-4b4d-5dba3d61b7c1/fullrender.png" alt="Schema Vandal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Schema Vandal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="bumble brigade ares" data-rank="53" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/a5e6c6a0-411a-f55a-2c37-4a83e26fdc08/fullrender.png" alt="Bumble Brigade Ares" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Bumble Brigade Ares</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="bumble brigade judge" data-rank="54" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/e7fa8c60-44cb-ae0b-8a9c-0c8eeef8af93/fullrender.png" alt="Bumble Brigade Judge" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Bumble Brigade Judge</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="last stop phantom" data-rank="55" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/fd7ffd4a-4de7-43b5-d346-06b470c4e54a/fullrender.png" alt="Last Stop Phantom" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Last Stop Phantom</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="last stop marshal" data-rank="56" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/04b7099e-49d0-19c5-bbf1-fba03707ae89/fullrender.png" alt="Last Stop Marshal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Last Stop Marshal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="schema sheriff" data-rank="57" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/8ef43aeb-47af-ce8d-e598-94b809842de5/fullrender.png" alt="Schema Sheriff" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Schema Sheriff</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="intertwine bulldog" data-rank="58" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/f1a66c3f-4a10-107f-3c4f-909e4e0f62c9/fullrender.png" alt="Intertwine Bulldog" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Intertwine Bulldog</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="crash out bandit" data-rank="59" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/aa3cc912-4a9c-7d99-b458-ccae301a87be/fullrender.png" alt="Crash Out Bandit" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Crash Out Bandit</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="tacti-guild phantom" data-rank="60" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/cebbb9d9-4f8f-5c1b-70b3-24a9dd8f40ca/fullrender.png" alt="Tacti-Guild Phantom" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Tacti-Guild Phantom</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="gourmand ares" data-rank="61" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/08e01856-4db1-9d05-734a-78964e2d6192/fullrender.png" alt="Gourmand Ares" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Gourmand Ares</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="tacti-guild judge" data-rank="62" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/1fbe3e5d-42e6-1319-dc06-80aefa103d17/fullrender.png" alt="Tacti-Guild Judge" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Tacti-Guild Judge</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="convergence marshal" data-rank="63" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/0bd9ccd6-4d24-4004-e713-7da14c86e422/fullrender.png" alt="Convergence Marshal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Convergence Marshal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="hydrodip guardian" data-rank="64" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/0b3070f7-43f8-845a-c45f-e18f9f126b1f/fullrender.png" alt="Hydrodip Guardian" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Hydrodip Guardian</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="hydrodip judge" data-rank="65" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/0256ac78-466b-ea4a-4bdf-c3908c0e7e83/fullrender.png" alt="Hydrodip Judge" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Hydrodip Judge</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="intertwine operator" data-rank="66" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/550715d6-42ae-5622-b67e-0599cc7f59e1/fullrender.png" alt="Intertwine Operator" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Intertwine Operator</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="insidious odin" data-rank="67" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/d2a6429f-4d7a-a70f-3a0e-7f8303773b7a/fullrender.png" alt="Insidious Odin" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Insidious Odin</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="gourmand bandit" data-rank="68" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/0e5b5221-4f91-2c76-2330-8883ab13b51f/fullrender.png" alt="Gourmand Bandit" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Gourmand Bandit</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="intertwine guardian" data-rank="69" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/167f0b5e-4f2f-c5ff-747f-198af9b24ba9/fullrender.png" alt="Intertwine Guardian" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Intertwine Guardian</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="insidious frenzy" data-rank="70" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/19aadfd1-4058-045a-4817-b5ac4891bb87/fullrender.png" alt="Insidious Frenzy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Insidious Frenzy</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="crash out bucky" data-rank="71" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/11c0e2ec-429e-bd4b-8b8a-759d5587026b/fullrender.png" alt="Crash Out Bucky" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Crash Out Bucky</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="schema odin" data-rank="72" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/46afaf58-410c-661b-85d1-9eaafb4185b2/fullrender.png" alt="Schema Odin" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Schema Odin</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="tacti-guild classic" data-rank="73" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/3fdd7b30-44a8-82fe-2678-2f8994f2670f/fullrender.png" alt="Tacti-Guild Classic" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Tacti-Guild Classic</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="bumble brigade bulldog" data-rank="74" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/4da2eae2-4c02-bf35-ddeb-d8814ca59a97/fullrender.png" alt="Bumble Brigade Bulldog" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Bumble Brigade Bulldog</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="gourmand operator" data-rank="75" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/cbb926a1-4ae3-dc92-db1b-39a4bde7e088/fullrender.png" alt="Gourmand Operator" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Gourmand Operator</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="insidious marshal" data-rank="76" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/a81274c3-46b7-1993-d623-a0804862e8ac/fullrender.png" alt="Insidious Marshal" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Insidious Marshal</span></div>
+</article><article class="skin-card fade-in cat-skins" data-name="convergence frenzy" data-rank="77" data-cat="Weapon Skins">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap wide"><img data-src="https://media.valorant-api.com/weaponskinchromas/6aaa16cc-4d97-5d17-3a52-79aaa2d465c1/fullrender.png" alt="Convergence Frenzy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Convergence Frenzy</span></div>
+</article></div>
+    </section>
+    <section class="inv" data-section="agents" id="agents">
+      <div class="inv-head"><h3>Agents</h3><p data-count data-total="24" data-unit="items">24 items</p></div>
+      <div class="skin-grid g-agents"><article class="skin-card fade-in cat-agents" data-name="fade" data-rank="1" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/fullportrait.png" alt="Fade" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Fade</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="vyse" data-rank="2" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/fullportrait.png" alt="Vyse" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Vyse</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="waylay" data-rank="3" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/fullportrait.png" alt="Waylay" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Waylay</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="neon" data-rank="4" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/fullportrait.png" alt="Neon" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Neon</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="yoru" data-rank="5" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/fullportrait.png" alt="Yoru" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Yoru</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="deadlock" data-rank="6" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/fullportrait.png" alt="Deadlock" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Deadlock</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="reyna" data-rank="7" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/fullportrait.png" alt="Reyna" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Reyna</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="veto" data-rank="8" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/fullportrait.png" alt="Veto" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Veto</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="killjoy" data-rank="9" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/fullportrait.png" alt="Killjoy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Killjoy</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="tejo" data-rank="10" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/fullportrait.png" alt="Tejo" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Tejo</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="raze" data-rank="11" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png" alt="Raze" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Raze</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="cypher" data-rank="12" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/fullportrait.png" alt="Cypher" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Cypher</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="viper" data-rank="13" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/fullportrait.png" alt="Viper" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Viper</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="harbor" data-rank="14" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/fullportrait.png" alt="Harbor" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Harbor</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="omen" data-rank="15" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/fullportrait.png" alt="Omen" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Omen</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="astra" data-rank="16" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/fullportrait.png" alt="Astra" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Astra</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="miks" data-rank="17" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/fullportrait.png" alt="Miks" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Miks</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="kay/o" data-rank="18" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/fullportrait.png" alt="KAY/O" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">KAY/O</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="gekko" data-rank="19" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/fullportrait.png" alt="Gekko" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Gekko</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="iso" data-rank="20" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/fullportrait.png" alt="Iso" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Iso</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="skye" data-rank="21" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/fullportrait.png" alt="Skye" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Skye</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="breach" data-rank="22" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/fullportrait.png" alt="Breach" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Breach</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="chamber" data-rank="23" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/fullportrait.png" alt="Chamber" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Chamber</span></div>
+</article><article class="skin-card fade-in cat-agents" data-name="clove" data-rank="24" data-cat="Agents">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap tall"><img data-src="https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/fullportrait.png" alt="Clove" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Clove</span></div>
+</article></div>
+    </section>
+    <section class="inv" data-section="buddies" id="buddies">
+      <div class="inv-head"><h3>Gun Buddies</h3><p data-count data-total="73" data-unit="items">73 items</p></div>
+      <div class="skin-grid "><article class="skin-card fade-in cat-buddies" data-name="ep 9 // 2 coin buddy" data-rank="1" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/859682f6-4aae-eae3-9c93-9d96f59eaa8d/displayicon.png" alt="Ep 9 // 2 Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Ep 9 // 2 Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep 9 // 1 coin buddy" data-rank="2" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/5d5b910a-4113-53ae-160a-aea270ea5029/displayicon.png" alt="Ep 9 // 1 Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Ep 9 // 1 Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="keys to elysium buddy" data-rank="3" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/bfc0e6c2-49b2-7253-6838-158e86394f3a/displayicon.png" alt="Keys to Elysium Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Keys to Elysium Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="big brain buddy" data-rank="4" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/e2e91dbc-494b-bc7a-8979-0d9ba9991aeb/displayicon.png" alt="Big Brain Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Big Brain Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="shadow kitty buddy" data-rank="5" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/b33221a7-4fdb-507a-e4aa-1ba18111a3d9/displayicon.png" alt="Shadow Kitty Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Shadow Kitty Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="eco the bulldog buddy" data-rank="6" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/af0f1b96-402c-24c5-fbd1-efa74eb4f1e1/displayicon.png" alt="Eco the Bulldog Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Eco the Bulldog Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="epilogue: diet milk buddy" data-rank="7" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/8b6be2ef-4aae-e921-ff92-229b77c12900/displayicon.png" alt="Epilogue: Diet Milk Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Epilogue: Diet Milk Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="verdant cafe buddy" data-rank="8" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/c609f6da-4ec4-8da7-53dd-85b420addce8/displayicon.png" alt="Verdant Cafe Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Verdant Cafe Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="cosmic kicks buddy" data-rank="9" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/1f99def3-4bb5-752d-3947-4c866142a87d/displayicon.png" alt="Cosmic Kicks Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Cosmic Kicks Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="v26 act vi coin buddy" data-rank="10" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/cf5f25c0-44dd-d3cf-9015-35afcf2af21f/displayicon.png" alt="V26 ACT VI Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">V26 ACT VI Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="boom-bola buddy" data-rank="11" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/21dea727-4b7a-a6e5-b9b5-af8a17a1ba89/displayicon.png" alt="Boom-Bola Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Boom-Bola Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="aeris buddy" data-rank="12" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/79e08389-4041-b8ef-35e8-feb5d659c366/displayicon.png" alt="Aeris Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Aeris Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="bunny tactics buddy" data-rank="13" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/e645bf64-49c1-de39-d8d4-48bd11e0b7e0/displayicon.png" alt="Bunny Tactics Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Bunny Tactics Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="prooooowler buddy" data-rank="14" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/8af128aa-4004-89af-bc82-aaa8c8976888/displayicon.png" alt="Prooooowler Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Prooooowler Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="convergence buddy" data-rank="15" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/d13d919a-41e4-28eb-984d-afa4a5a0f505/displayicon.png" alt="Convergence Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Convergence Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="valorant coin buddy" data-rank="16" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/ac72bb9a-4368-8502-5dac-698d72021c81/displayicon.png" alt="VALORANT Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">VALORANT Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="nuggetman buddy" data-rank="17" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/55b4c32b-41b7-e99b-d4b3-1b84756d21fe/displayicon.png" alt="Nuggetman Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Nuggetman Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="bubble pop buddy" data-rank="18" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/8098070a-482c-d659-588f-52a0d8f95e41/displayicon.png" alt="Bubble Pop Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Bubble Pop Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep9: gold buddy" data-rank="19" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/09e4851f-4379-250e-b179-7884207d1f43/displayicon.png" alt="EP9: Gold Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">EP9: Gold Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="intertwine buddy" data-rank="20" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/52dba419-480a-f072-4c73-1f82b7b2ed7c/displayicon.png" alt="Intertwine Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Intertwine Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="together forever buddy" data-rank="21" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/149f276c-474d-2171-43b3-41a6fc43dcc7/displayicon.png" alt="Together Forever Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Together Forever Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="night regent buddy" data-rank="22" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/c05b209d-4a09-d7a3-634b-9bb23d63348d/displayicon.png" alt="Night Regent Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Night Regent Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="warden buddy" data-rank="23" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/85ba6ffa-4b31-c9aa-f4d6-41acc97211d2/displayicon.png" alt="Warden Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Warden Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="chicken out buddy" data-rank="24" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/69af0ee3-410a-6cfd-6065-09a1b493b6fd/displayicon.png" alt="Chicken Out Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Chicken Out Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep 4 // 2 coin buddy" data-rank="25" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/31e9874a-4e7b-da49-8f3c-2f8e0dff43ac/displayicon.png" alt="Ep 4 // 2 Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Ep 4 // 2 Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep 8 // 2 coin buddy " data-rank="26" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/5d4e4f23-40c8-95a9-55b7-b9bb4c55470f/displayicon.png" alt="Ep 8 // 2 Coin Buddy " decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Ep 8 // 2 Coin Buddy </span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="melondramatic buddy" data-rank="27" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/fa193c34-4dd4-9fc5-b7a2-71ba88ddfb21/displayicon.png" alt="Melondramatic Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Melondramatic Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="bumble brigade buddy" data-rank="28" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/122d5911-4bd7-4e0b-0f6f-b38173916a44/displayicon.png" alt="Bumble Brigade Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Bumble Brigade Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="v26 act v coin buddy" data-rank="29" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/683a56b8-46f8-9b0d-251a-2db015cf1083/displayicon.png" alt="V26 ACT V Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">V26 ACT V Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="crash out buddy" data-rank="30" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/8d81e492-4fcd-1b8a-377e-029ed21d11f7/displayicon.png" alt="Crash Out Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Crash Out Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="v26 act iii coin buddy" data-rank="31" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/996795a4-408a-0e71-2e23-5ea4aeecf76b/displayicon.png" alt="V26 ACT III Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">V26 ACT III Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="tacti-guild buddy" data-rank="32" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/997a2ca3-40eb-35ea-d30b-b0bd1e00f23d/displayicon.png" alt="Tacti-Guild Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Tacti-Guild Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="happy dumpling buddy" data-rank="33" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/0911b78d-48a7-fb01-3ccd-0ca9a3996f75/displayicon.png" alt="Happy Dumpling Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Happy Dumpling Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="binding thread buddy" data-rank="34" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/f74a8f8a-44a6-583f-d517-21b7d6a35d4d/displayicon.png" alt="Binding Thread Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Binding Thread Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep 4 // 3 coin buddy" data-rank="35" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/8955df3c-4021-3ad5-ef40-9f80e18618e7/displayicon.png" alt="EP 4 // 3 Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">EP 4 // 3 Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="fortune paws buddy" data-rank="36" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/d5061e49-44fa-3e30-242c-fc8d01f01187/displayicon.png" alt="Fortune Paws Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Fortune Paws Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep 5 // 1 coin buddy" data-rank="37" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/02bb2322-4bf5-24d1-1406-eba33a0ef7dc/displayicon.png" alt="Ep 5 // 1 Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Ep 5 // 1 Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="lava lamp buddy" data-rank="38" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/68519176-433c-214c-2339-0d9299516ced/displayicon.png" alt="Lava Lamp Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Lava Lamp Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="spell book buddy" data-rank="39" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/5bfd8eab-4e22-1c91-39a3-8986d48f3bd4/displayicon.png" alt="Spell Book Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Spell Book Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="sky reaper buddy" data-rank="40" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/be48522c-4e02-a43f-0392-33bb6b34ca16/displayicon.png" alt="Sky Reaper Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Sky Reaper Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep 5 // 2 coin buddy" data-rank="41" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/e411c0f6-4287-0e2f-4b5f-2e8170ffd805/displayicon.png" alt="Ep 5 // 2 Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Ep 5 // 2 Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="fragment shell buddy" data-rank="42" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/e7c5747f-49cd-50b2-141c-7f8ef1e9eb7c/displayicon.png" alt="Fragment Shell Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Fragment Shell Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep 7 // 3 coin buddy" data-rank="43" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/52e28e6c-46f1-c370-1ab1-c89ab5f060fa/displayicon.png" alt="Ep 7 // 3 Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Ep 7 // 3 Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep 4 // 1 coin buddy" data-rank="44" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/06cccd4f-4502-ca82-9b56-e884e611ca2c/displayicon.png" alt="Ep 4 // 1 Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Ep 4 // 1 Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="epilogue: night regent buddy" data-rank="45" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/66118783-462e-165c-fff7-768bb9a4d8cf/displayicon.png" alt="Epilogue: Night Regent Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Epilogue: Night Regent Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="chasing clouds buddy" data-rank="46" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/a5cd60e4-4a80-3855-da60-868f1b225a9e/displayicon.png" alt="Chasing Clouds Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Chasing Clouds Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="epilogue: prooooowler buddy" data-rank="47" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/fe9fcab4-467f-1f6d-4dc9-c6a5333d1853/displayicon.png" alt="Epilogue: Prooooowler Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Epilogue: Prooooowler Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="afterboom buddy" data-rank="48" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/4726b751-493b-3c00-825d-539d75df4db9/displayicon.png" alt="Afterboom Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Afterboom Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="hydrodip buddy" data-rank="49" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/a696732c-4e9a-c162-3f04-bab15308aec4/displayicon.png" alt="Hydrodip Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Hydrodip Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep 8 // 1 coin buddy" data-rank="50" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/f72bfb46-4b57-bb2e-0cfe-bfa9c5089eb3/displayicon.png" alt="Ep 8 // 1 Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Ep 8 // 1 Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="strawberry lippie buddy" data-rank="51" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/228bcacd-49d6-66a2-746a-8b8c1ae68669/displayicon.png" alt="Strawberry Lippie Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Strawberry Lippie Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep5: silver buddy" data-rank="52" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/87467d06-4508-be0b-821f-ebb2accf933b/displayicon.png" alt="EP5: Silver Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">EP5: Silver Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="nazar bead buddy" data-rank="53" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/f8c59f2f-48f8-a93d-5bef-a7902bde82a5/displayicon.png" alt="Nazar Bead Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Nazar Bead Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="pocket jett buddy" data-rank="54" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/c3dfc971-4c08-956f-ca4e-6282315ed771/displayicon.png" alt="Pocket Jett Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Pocket Jett Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="velocity buddy" data-rank="55" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/310562a9-4586-7dc7-9659-efb99019c79a/displayicon.png" alt="Velocity Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Velocity Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="diet milk buddy" data-rank="56" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/9a2463f9-4e7a-f967-bcc5-8c89fa44bde0/displayicon.png" alt="Diet Milk Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Diet Milk Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="keep it safer buddy" data-rank="57" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/c14745d0-4958-26d9-60e6-7c863080fef1/displayicon.png" alt="Keep it Safer Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Keep it Safer Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="sunset sips buddy" data-rank="58" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/e225176e-4bac-fcb9-2370-f69f1d76b8a8/displayicon.png" alt="Sunset Sips Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Sunset Sips Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep 5 // 3 coin buddy" data-rank="59" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/d2fdb49a-4829-0fb8-102a-6d9112e3c367/displayicon.png" alt="Ep 5 // 3 Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Ep 5 // 3 Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="ep4: bronze buddy" data-rank="60" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/d9cf24f9-4c6d-6a49-64aa-f5b50ff33c19/displayicon.png" alt="EP4: Bronze Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">EP4: Bronze Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="last light buddy" data-rank="61" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/da5e2770-4b11-6c60-b468-979d0942b386/displayicon.png" alt="Last Light Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Last Light Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="gourmand buddy" data-rank="62" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/800d2a6c-4605-1378-85aa-7898cb180ef5/displayicon.png" alt="Gourmand Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Gourmand Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="insidious buddy" data-rank="63" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/076d1997-4ec1-d582-fc18-c790f4c3336f/displayicon.png" alt="Insidious Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Insidious Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="last stop buddy" data-rank="64" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/786a1c3f-4d16-7ab7-d7b3-36bec100f459/displayicon.png" alt="Last Stop Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Last Stop Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="heavy lifting buddy" data-rank="65" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/e97d4c30-4ca4-d433-f24c-789abcfdf059/displayicon.png" alt="Heavy Lifting Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Heavy Lifting Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="big ol&#39; barrel buddy" data-rank="66" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/0de92897-4ad5-9941-b3e8-f4bff93a81f7/displayicon.png" alt="Big ol&#39; Barrel Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Big ol&#39; Barrel Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="v26a3: bronze buddy" data-rank="67" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/44b8c47f-4bf2-6b62-056b-acae8d2c3e25/displayicon.png" alt="V26A3: Bronze Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">V26A3: Bronze Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="aplinist tactibear buddy" data-rank="68" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/752e1f60-4482-7f1f-a9d5-6d84ffece260/displayicon.png" alt="Aplinist Tactibear Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Aplinist Tactibear Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="toasted buddy" data-rank="69" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/42bbf7d4-41e1-85d4-f743-439ee4fe4443/displayicon.png" alt="Toasted Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Toasted Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="mini espresso buddy" data-rank="70" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/7ab545a7-407b-f4b4-ccc0-b6b642e6273a/displayicon.png" alt="Mini Espresso Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Mini Espresso Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="v26 act iv coin buddy" data-rank="71" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/5a2e9133-4625-8197-0285-63b9c5ce9466/displayicon.png" alt="V26 ACT IV Coin Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">V26 ACT IV Coin Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="head chef buddy" data-rank="72" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/0e26667d-4ca1-93ad-28f4-948bb5149b3b/displayicon.png" alt="Head Chef Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Head Chef Buddy</span></div>
+</article><article class="skin-card fade-in cat-buddies" data-name="exquisitely wrapped buddy" data-rank="73" data-cat="Gun Buddies">
+<div class="skin-sheen"></div>
+<div class="skin-img-wrap "><img data-src="https://media.valorant-api.com/buddies/ada5f921-4d81-f439-0017-0e86877a02bd/displayicon.png" alt="Exquisitely Wrapped Buddy" decoding="async"></div>
+<div class="skin-overlay"><span class="skin-name">Exquisitely Wrapped Buddy</span></div>
+</article></div>
+    </section>
+
+    <div class="no-results" id="empty" hidden>No items match your filters</div>
+  </main>
+
+  <aside class="sidebar-col" aria-label="Account Summary and Buyer Protection">
+    <div class="buy-card">
+      <div class="buy-kicker">✦ Verified Digital Asset</div>
+      <h2 class="buy-title">VALORANT EU · 84 Skins</h2>
+      <p class="buy-subtitle">24 agents, 7 knives, 11 rank and a complete inventory snapshot.</p>
+      <div class="buy-highlight-strip">
+        <div><strong>84</strong><span>Skins</span></div>
+        <div><strong>24</strong><span>Agents</span></div>
+        <div><strong>100</strong><span>Level</span></div>
+      </div>
+      <div class="buy-ledger">
+        <div class="buy-row"><span>Delivery Speed</span><strong class="ok">Instant Automated</strong></div>
+        <div class="buy-row"><span>Region</span><strong>EU</strong></div>
+        <div class="buy-row"><span>Rank</span><strong>11</strong></div>
+        <div class="buy-row"><span>Seller Rating</span><strong class="gold">★ 500+ Reviews</strong></div>
+      </div>
+      <a href="https://www.eldorado.gg/users/Go2Game/shop/Account" class="buy-btn-primary" target="_blank" rel="noopener noreferrer">Buy on Eldorado.gg ↗</a>
+      <div class="protection-box">
+        <div class="protection-head">🛡️ GO2GAME Buyer Protection</div>
+        <ul class="protection-list">
+          <li>Account &amp; email details delivered after purchase</li>
+          <li>Escrow protected checkout via Eldorado.gg</li>
+          <li>24/7 dedicated post-sale support</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer class="footer">
+  <span class="brand">GO2GAME</span>
+  <div class="tagline">Safe Trading · Fast Delivery · 24/7 Support</div>
+  <p class="legal">&copy; 2026 GO2GAME. VALORANT and all related names and images are trademarks of Riot Games, Inc. GO2GAME is not affiliated with or endorsed by Riot Games. Public inventory preview only: account credentials and recovery details are never shown on this page.</p>
+</footer>
+
+<div class="lightbox" id="lb">
+  <div class="lb-close" id="lb-close">&times;</div>
+  <img id="lb-img" src="" alt="">
+  <div class="lb-meta"><div class="lb-name" id="lb-name"></div><div class="lb-sub" id="lb-sub"></div></div>
+</div>
+
+<button type="button" class="music-btn" id="musicBtn" title="Toggle Music">♫</button>
+
+<script>
+
+/* Ambient Gold Particles */
+(function () {
+  const p = document.getElementById('particles');
+  for (let i = 0; i < 42; i++) {
+    const d = document.createElement('div');
+    d.className = 'particle';
+    d.style.left = Math.random() * 100 + '%';
+    d.style.animationDuration = (6 + Math.random() * 11) + 's';
+    d.style.animationDelay = Math.random() * 8 + 's';
+    const s = 2 + Math.random() * 3.5;
+    d.style.width = d.style.height = s + 'px';
+    p.appendChild(d);
+  }
+  for (let i = 0; i < 6; i++) {
+    const d = document.createElement('div');
+    d.className = 'particle orb';
+    d.style.left = Math.random() * 100 + '%';
+    d.style.animationDuration = (16 + Math.random() * 14) + 's';
+    d.style.animationDelay = Math.random() * 10 + 's';
+    const s = 18 + Math.random() * 26;
+    d.style.width = d.style.height = s + 'px';
+    p.appendChild(d);
+  }
+})();
+
+/* Hero Slideshow */
+(function () {
+  const slides = document.querySelectorAll('.hero-slide');
+  if (slides.length < 2) return;
+  let idx = 0;
+  setInterval(() => {
+    slides[idx].classList.remove('active');
+    idx = (idx + 1) % slides.length;
+    slides[idx].classList.add('active');
+  }, 5500);
+})();
+
+/* Smart 6-Thread Concurrent Lazy Loading + Fallback */
+(function () {
+  const queue = [];
+  let loading = 0;
+  const MAX_CONCURRENT = 6;
+
+  function loadNext() {
+    while (queue.length && loading < MAX_CONCURRENT) {
+      const img = queue.shift();
+      loading++;
+      const src = img.dataset.src;
+      const fb = img.dataset.fb;
+      const tmp = new Image();
+      tmp.onload = () => {
+        img.src = src;
+        img.classList.add('shown');
+        img.closest('.skin-img-wrap')?.classList.add('loaded');
+        loading--;
+        loadNext();
+      };
+      tmp.onerror = () => {
+        if (fb && fb !== src) {
+          const tmp2 = new Image();
+          tmp2.onload = () => {
+            img.src = fb;
+            img.classList.add('shown');
+            img.closest('.skin-img-wrap')?.classList.add('loaded');
+            loading--;
+            loadNext();
+          };
+          tmp2.onerror = () => {
+            const wrap = img.closest('.skin-img-wrap');
+            if (wrap) { wrap.classList.add('loaded', 'missing'); }
+            img.remove();
+            loading--;
+            loadNext();
+          };
+          tmp2.src = fb;
+        } else {
+          const wrap = img.closest('.skin-img-wrap');
+          if (wrap) { wrap.classList.add('loaded', 'missing'); }
+          img.remove();
+          loading--;
+          loadNext();
+        }
+      };
+      tmp.src = src;
+    }
+  }
+
+  const imgObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        imgObs.unobserve(e.target);
+        const img = e.target.querySelector('img[data-src]');
+        if (img && img.dataset.src) {
+          queue.push(img);
+          loadNext();
+        }
+      }
+    });
+  }, { rootMargin: '340px 0px' });
+
+  document.querySelectorAll('.skin-card').forEach(el => imgObs.observe(el));
+})();
+
+/* 3D Tilt & Specular Sheen on Hover */
+(function () {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  document.addEventListener('mousemove', e => {
+    const card = e.target.closest('.skin-card');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const px = (x / rect.width) * 100;
+    const py = (y / rect.height) * 100;
+    const tiltY = ((x / rect.width) - 0.5) * 11;
+    const tiltX = (0.5 - (y / rect.height)) * 11;
+    card.style.setProperty('--mx', `${px.toFixed(1)}%`);
+    card.style.setProperty('--my', `${py.toFixed(1)}%`);
+    card.style.setProperty('--rx', `${tiltX.toFixed(2)}deg`);
+    card.style.setProperty('--ry', `${tiltY.toFixed(2)}deg`);
+  }, { passive: true });
+
+  document.addEventListener('mouseout', e => {
+    const card = e.target.closest('.skin-card');
+    if (card && !card.contains(e.relatedTarget)) {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    }
+  });
+})();
+
+/* Scroll Fade-in */
+(function () {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+})();
+
+
+/* Filters, Sort & Grid/Compact Density */
+(function () {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const sections = $$('.inv'), tabs = $$('.tab'), chips = $$('.rf'), dens = $$('.density-btn');
+  const search = $('#search'), clearBtn = $('#searchClear'), sortSel = $('#sortSelect'), results = $('#results'), empty = $('#empty');
+  const total = sections.reduce((n, s) => n + s.querySelectorAll('.skin-card').length, 0);
+  const st = { section: 'all', rarity: 'all', query: '', sort: 'rarity' };
+  let timer;
+
+  function apply() {
+    let shown = 0;
+    for (const sec of sections) {
+      const inSec = st.section === 'all' || sec.dataset.section === st.section;
+      const grid = sec.querySelector('.skin-grid'), cards = [...grid.querySelectorAll('.skin-card')];
+      cards.sort((a, b) => st.sort === 'az'
+        ? a.dataset.name.localeCompare(b.dataset.name)
+        : (a.dataset.rank - b.dataset.rank) || a.dataset.name.localeCompare(b.dataset.name));
+      cards.forEach(c => grid.appendChild(c));
+      let vis = 0;
+      for (const c of cards) {
+        const ok = inSec && (st.rarity === 'all' || c.dataset.rarity === st.rarity) && (!st.query || c.dataset.name.includes(st.query));
+        c.hidden = !ok;
+        if (ok) vis++;
+      }
+      sec.hidden = vis === 0;
+      const ct = sec.querySelector('[data-count]'), tot = Number(ct.dataset.total), unit = ct.dataset.unit;
+      ct.textContent = vis === tot ? `${tot} ${unit}` : `${vis} of ${tot} ${unit}`;
+      shown += vis;
+    }
+    results.textContent = `Showing ${shown} of ${total} items`;
+    empty.hidden = shown !== 0;
+  }
+  const press = (btns, active) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === active)));
+  function setRarity(r) {
+    st.rarity = st.rarity === r && r !== 'all' ? 'all' : r;
+    press(chips, chips.find(c => c.dataset.rarity === st.rarity));
+    apply();
+  }
+  tabs.forEach(t => t.addEventListener('click', () => { st.section = t.dataset.section; press(tabs, t); apply(); }));
+  chips.forEach(c => c.addEventListener('click', () => setRarity(c.dataset.rarity)));
+  $$('[data-jump-rarity]').forEach(b => b.addEventListener('click', () => {
+    setRarity(b.dataset.jumpRarity);
+    $('#locker').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  search.addEventListener('input', () => {
+    clearBtn.classList.toggle('show', search.value.length > 0);
+    clearTimeout(timer);
+    timer = setTimeout(() => { st.query = search.value.toLowerCase().trim(); apply(); }, 100);
+  });
+  clearBtn.addEventListener('click', () => {
+    search.value = ''; clearBtn.classList.remove('show'); st.query = ''; apply(); search.focus();
+  });
+  sortSel.addEventListener('change', () => { st.sort = sortSel.value; apply(); });
+  dens.forEach(b => b.addEventListener('click', () => {
+    press(dens, b);
+    document.body.classList.toggle('compact-mode', b.dataset.density === 'compact');
+  }));
+  apply();
+})();
+
+/* Fullscreen Lightbox */
+(function () {
+  const lb = document.getElementById('lb'), img = document.getElementById('lb-img');
+  document.addEventListener('click', e => {
+    const card = e.target.closest('.skin-card');
+    if (!card) return;
+    const el = card.querySelector('img');
+    const src = el && (el.currentSrc || el.src || el.dataset.src);
+    if (!src) return;
+    img.src = src;
+    img.classList.toggle('wide', !!card.querySelector('.wide'));
+    document.getElementById('lb-name').textContent = card.querySelector('.skin-name')?.textContent || '';
+    const tag = card.querySelector('.rarity-tag');
+    document.getElementById('lb-sub').textContent = tag ? tag.textContent : (card.dataset.cat || '');
+    lb.classList.add('active');
+  });
+  lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('active'); });
+  document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('active'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('active'); });
+})();
+
+/* Ambient Music Toggle */
+(function () {
+  const MUSIC = 'https://nexttgamer.github.io/lol-gallery/music/track.mp3';
+  const btn = document.getElementById('musicBtn');
+  let audio = null, started = false, userMuted = false, fadeTimer = null;
+
+  function fadeVolume(target, duration) {
+    if (!audio) return;
+    if (fadeTimer) clearInterval(fadeTimer);
+    const current = audio.volume;
+    const diff = target - current;
+    const steps = Math.max(1, Math.ceil(duration / 50));
+    const step = diff / steps;
+    let i = 0;
+    fadeTimer = setInterval(() => {
+      i++;
+      audio.volume = Math.min(1, Math.max(0, current + step * i));
+      if (i >= steps) { clearInterval(fadeTimer); fadeTimer = null; audio.volume = Math.min(1, Math.max(0, target)); }
+    }, 50);
+  }
+
+  function startMusic() {
+    if (started || audio) return;
+    audio = new Audio(MUSIC);
+    audio.loop = true;
+    audio.volume = 0;
+    audio.play().then(() => {
+      started = true;
+      btn.classList.add('playing');
+      fadeVolume(0.35, 2800);
+    }).catch(() => { audio = null; });
+  }
+  window._startMusic = startMusic;
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (!started) { startMusic(); return; }
+    userMuted = !userMuted;
+    btn.textContent = userMuted ? '🔇' : '♫';
+    btn.classList.toggle('playing', !userMuted);
+    fadeVolume(userMuted ? 0 : 0.35, userMuted ? 450 : 900);
+  });
+})();
+</script>
+</body>
+</html>
